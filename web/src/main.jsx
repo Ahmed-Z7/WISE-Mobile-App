@@ -6,7 +6,7 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '@fontsource-variable/sora';
 import '@fontsource-variable/inter';
 import './site.css';
-import { t, useLang, setLang, recall, remember } from './i18n';
+import { t, useLang, setLang } from './i18n';
 import { Link, useRoute, go } from './router';
 import { PAGES, GROUPS } from './pages';
 import { Icon } from '../../src/ui/icons';
@@ -14,7 +14,7 @@ import Onboarding from './onboarding/Onboarding';
 import { Tour, TourOffer } from './tour/Tour';
 import { Jump } from './ui/Jump';
 
-const BASE = import.meta.env.BASE_URL, SEEN = 'wise.site.seen';
+const BASE = import.meta.env.BASE_URL;
 
 /** The five groups in the top bar. One opens at a time; Escape, a choice or a tap elsewhere closes it. */
 function Groups({ at }) {
@@ -79,7 +79,7 @@ function Site() {
   useLayoutEffect(() => { scrollTo(0, 0); if (first.current) { first.current = false; return; } document.getElementById('main')?.focus({ preventScroll: true }); }, [id]);
   useEffect(() => { document.title = page.id === 'home' ? t('WISE · بيت يحس بالخطر قبلك', 'WISE · A home that senses danger first') : `${page.name()} · WISE`; }, [id, lang]);
   const replay = () => { setTour(null); go('home'); setIntro(true); }, start = () => setTour('on');
-  if (intro) return <Onboarding onDone={() => { setIntro(false); if (!recall(SEEN)) setTour('offer'); remember(SEEN, '1'); scrollTo(0, 0); }} />;
+  if (intro) return <Onboarding onDone={() => { setIntro(false); setTour('offer'); scrollTo(0, 0); }} />;
   const View = page.view;
   return <>
     <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main').focus(); }}>{t('روح للمحتوى', 'Skip to content')}</a>

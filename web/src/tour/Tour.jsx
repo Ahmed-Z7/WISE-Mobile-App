@@ -8,7 +8,7 @@ import './tour.css';
 
 const visible = sel => [...document.querySelectorAll(sel)].find(e => e.getClientRects().length);
 
-/** Offered once after the opening story; the visitor decides. */
+/** Offered every time the opening story ends; the visitor decides. */
 export function TourOffer({ onYes, onNo }) {
   return (
     <aside class="tour offer" aria-label={t('جولة في الموقع', 'Site tour')}>
