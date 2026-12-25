@@ -3,5 +3,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build:web",
   "outputDirectory": "dist-web",
-  "rewrites": [{ "source": "/((?!assets/|img/|media/|download/).*)", "destination": "/index.html" }]
+  "redirects": [{ "source": "/public/WISE-Safety-App.apk", "destination": "/download/WISE-Home-4.0.apk", "permanent": false }],
+  "rewrites": [{ "source": "/((?!assets/|img/|media/|download/).*)", "destination": "/index.html" }],
+  "headers": [{ "source": "/download/(.*).apk", "headers": [{ "key": "Content-Type", "value": "application/vnd.android.package-archive" }, { "key": "Content-Disposition", "value": "attachment" }] }]
 }
