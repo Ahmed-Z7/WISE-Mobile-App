@@ -73,13 +73,13 @@ function Footer({ onReplay, onTour }) {
 
 function Site() {
   const id = useRoute(), lang = useLang();
-  const [intro, setIntro] = useState(() => new URLSearchParams(location.search).has('intro') || (id === 'home' && !recall(SEEN)));
+  const [intro, setIntro] = useState(() => id === 'home' || new URLSearchParams(location.search).has('intro')); // the story opens the site, every visit
   const [tour, setTour] = useState(null); // null, 'offer' or 'on'
   const i = PAGES.findIndex(p => p.id === id), page = PAGES[i] || PAGES[0], next = PAGES[(Math.max(i, 0) + 1) % PAGES.length], first = useRef(true);
   useLayoutEffect(() => { scrollTo(0, 0); if (first.current) { first.current = false; return; } document.getElementById('main')?.focus({ preventScroll: true }); }, [id]);
   useEffect(() => { document.title = page.id === 'home' ? t('WISE · بيت يحس بالخطر قبلك', 'WISE · A home that senses danger first') : `${page.name()} · WISE`; }, [id, lang]);
   const replay = () => { setTour(null); go('home'); setIntro(true); }, start = () => setTour('on');
-  if (intro) return <Onboarding onDone={() => { remember(SEEN, '1'); setIntro(false); setTour('offer'); scrollTo(0, 0); }} />;
+  if (intro) return <Onboarding onDone={() => { setIntro(false); if (!recall(SEEN)) setTour('offer'); remember(SEEN, '1'); scrollTo(0, 0); }} />;
   const View = page.view;
   return <>
     <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main').focus(); }}>{t('روح للمحتوى', 'Skip to content')}</a>
