@@ -75,6 +75,6 @@ The same project as a public site, in `web/`: a twelve-scene opening story, then
 
 - Pages and their order: `web/src/pages/index.js`. Copy sits beside the screen that uses it, as `t('عربي', 'English')`.
 - Films: `web/public/media`, named in `web/src/media.js`. The phone app download is `web/public/download`; update `web/src/media.js` and `pages/App.jsx` when the version changes.
-- `vercel.json` holds the build settings, so the repository can be connected to a Vercel project as it is.
+- The repository is connected to the Vercel project `wise-website`: every push to `main` publishes to https://wise-eg.vercel.app. `vercel.json` holds the build settings.
 - Add `?intro` to the address to replay the opening story.
 - Fire statistics are from CAPMAS (2020 to 2025). Test figures are the team's own prototype trials and are labelled that way.
