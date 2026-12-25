@@ -21,7 +21,7 @@ export default function Business() {
     <section class="night band"><div class="wrap">
       <h2>{t('التجربة بتمشي إزاي', 'How a pilot runs')}</h2>
       <ol class="plan"><li><b>{t('معاينة', 'Survey')}</b><p>{t('نشوف مكان الغاز والمية ولوحة الكهربا، ونحدد عدد الوحدات.', 'We check the gas, water and electrical points and set the number of units.')}</p></li><li><b>{t('تركيب', 'Install')}</b><p>{t('الوحدات بتتركب من غير تكسير، وبتتوصل بشبكة البيت.', 'Units go up without breaking walls and join the home network.')}</p></li><li><b>{t('متابعة', 'Follow up')}</b><p>{t('بنقيس الأداء مع الوقت، ونظبط الحدود على كل بيت.', 'We measure performance over time and tune the limits to each home.')}</p></li></ol>
-      <p>{t('الخطوة الجاية عندنا 10 تركيبات تجريبية في بيوت حقيقية.', 'Our next step is ten pilot installations in real homes.')} <Link to="team" class="more">{t('مين الفريق', 'Meet the team')}</Link></p>
+      <p>{t('الخطوة الجاية عندنا 10 تركيبات تجريبية في بيوت حقيقية.', 'Our next step is ten pilot installations in real homes.')} <Link to="team" class="more">{t('مين ورا WISE', 'Who is behind WISE')}</Link></p>
     </div></section>
   </>;
 }

@@ -96,7 +96,7 @@ function Copy({ id, beat }) {
       <h1>{t('العمرانية، الجيزة. يوليو 2026.', 'Al-Omraneya, Giza. July 2026.')}</h1>
       <p>{t('شقة في أبراج المحمودية ولعت والأسرة جواها. خمسة ماتوا، وطفلة اتصابت.', 'A flat in the Mahmoudiya towers caught fire with a family inside. Five people died and a child was injured.')}</p>
       <p class="quiet">{t('المشروع ده بدأ من سؤال واحد: كان ممكن حد يعرف بدري؟', 'This project began with one question: could someone have known sooner?')}</p>
-      <small>{t('إعادة تمثيل بالرسوم. المصدر: اليوم السابع، 9 يوليو 2026. المعاينة الأولية رجّحت تسرب غاز.', 'Animated re-creation. Source: Youm7, 9 July 2026. The first inspection pointed to a likely gas leak.')}</small>
+      <small>{t('إعادة تمثيل بالرسوم، ومش كل تفاصيلها دقيقة. المصدر: اليوم السابع، 9 يوليو 2026. المعاينة الأولية رجّحت تسرب غاز.', 'Animated re-creation; not every detail is accurate. Source: Youm7, 9 July 2026. The first inspection pointed to a likely gas leak.')}</small>
     </>;
     case 'why': return <div class="lines">
       <h1 class={beat >= 0 ? 'in' : ''}>{t('المشكلة عمرها ما كانت الكهربا.', 'The problem was never electricity.')}</h1>
@@ -157,7 +157,7 @@ function Copy({ id, beat }) {
       <div class="onb-three">
         {[['oled-warmup', t('بيتعلم هوا البيت', 'Learning the normal air')], ['oled-safe', t('كله تمام', 'All clear')], ['oled-danger', t('لقط الغاز وقفل المحبس', 'Gas found, valve closed')]].map(([f, c]) => <figure key={f}><img src={`${BASE}img/${f}.webp`} alt="" /><figcaption>{c}</figcaption></figure>)}
       </div>
-      <p>{t('المركز الأول على مستوى الجمهورية في Next Era Tech Fairs، والتالت في ENITE 2026.', 'First place nationwide at Next Era Tech Fairs, and third at ENITE 2026.')}</p>
+      <p>{t('الأول على مستوى الجمهورية وأحسن كود في مسابقة Next Era، والتالت في E-gnite من جامعة النيل.', 'First place nationwide and Best Coding Award at Next Era, and third at Nile University’s E-gnite.')}</p>
     </>;
     default: return <>
       <h1>{t('اتفضل، البيت بيتك.', 'Come in. Make yourself at home.')}</h1>
@@ -177,7 +177,7 @@ function Fires() {
 
 export default function Onboarding({ onDone }) {
   const lang = useLang();
-  const [at, setAt] = useState(0), [beat, setBeat] = useState(0), [quiet, setQuiet] = useState(false), [pour, setPour] = useState(false), [leaving, setLeaving] = useState(false);
+  const [at, setAt] = useState(0), [beat, setBeat] = useState(0), [quiet, setQuiet] = useState(false), [pour, setPour] = useState(false), [leaving, setLeaving] = useState(false), [ended, setEnded] = useState(false);
   const house = useRef(), film = useRef(), scene = SCENES[at], last = scene.beats.length - 1;
   const [stage, setStage] = useState(() => SCENES[0].stage(0));
 
@@ -195,7 +195,7 @@ export default function Onboarding({ onDone }) {
   useEffect(() => () => sound.hush(), []);
 
   const leave = () => { sound.hush(); setLeaving(true); setTimeout(onDone, calm() ? 0 : 520); };
-  const jump = i => { setBeat(0); setAt(i); };
+  const jump = i => { setEnded(false); setBeat(0); setAt(i); };
   const next = () => {
     sound.unlock(); sound.tap();
     if (pour || leaving) return;
@@ -221,7 +221,8 @@ export default function Onboarding({ onDone }) {
         <HouseView scene={stage} onReady={h => { house.current = h; }} label={t('نموذج ثلاثي الأبعاد لبيت WISE', 'A 3D model of the WISE home')} />
       </div>
       {scene.id === 'omraneya' && (FILMS.omraneya
-        ? <video ref={film} class="onb-film" src={FILMS.omraneya.src} poster={FILMS.omraneya.poster} autoplay muted loop playsinline />
+        ? <div class="onb-film"><video ref={film} src={FILMS.omraneya.src} poster={FILMS.omraneya.poster} autoplay={!calm()} controls={calm()} muted playsinline onEnded={() => setEnded(true)} onPlay={() => setEnded(false)} />
+          {ended && <button type="button" onClick={() => film.current.play()}><Icon name="RotateCcw" size={18} />{t('شوفه تاني', 'Watch again')}</button>}</div>
         : <Tower />)}
       {pour && <div class="pour" aria-hidden="true"><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V70c70-60 130-50 190 0s120 60 190 6 130-70 210-10 120 60 200 0 130-54 200 6 130 40 210-12v100z" /></svg></div>}
 

@@ -35,7 +35,7 @@ The replacement for the "HIVE Home Monitor v3" app. It carries the W.I.S.E. iden
 3. **Unit details** (bottom sheet): big live value, a chart with threshold bands, recent events, actions (Close or Open valve for gas and water units), and settings to fix the room or type.
 4. **Activity**: a timeline of state changes grouped by day, with filters (All · Danger · Warning · Recovered · Commands).
 5. **Insights**: messages by status, hazard readings over time (one axis per chart), uptime per unit, and the response timeline.
-6. **Settings**: alerts (sound, vibration, notifications, test), Demo mode, rooms, Installer (Supabase URL/key/table, column mapping, poll interval), About (version, team Ahmed Ali · Mai Mohamed, code EBED).
+6. **Settings**: alerts (sound, vibration, notifications, test), Demo mode, rooms, Installer (Supabase URL/key/table, column mapping, poll interval), About (version, created by Mai Mohamed, code EBED).
 7. **Emergency overlay** (described in D11).
 
 ## 4. Architecture

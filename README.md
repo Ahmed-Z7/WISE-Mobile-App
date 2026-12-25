@@ -1,7 +1,7 @@
 # WISE Home 4.0
 
 The phone app for **W.I.S.E. — Wireless Intelligent Safe Ecosystem**.
-Team: Ahmed Ali · Mai Mohamed · ISEF category EBED.
+Created by Mai Mohamed · ISEF category EBED.
 
 ## Install
 
@@ -77,4 +77,4 @@ The same project as a public site, in `web/`: a twelve-scene opening story, then
 - Films: `web/public/media`, named in `web/src/media.js`. The phone app download is `web/public/download`; update `web/src/media.js` and `pages/App.jsx` when the version changes.
 - The repository is connected to the Vercel project `wise-website`: every push to `main` publishes to https://wise-eg.vercel.app. `vercel.json` holds the build settings.
 - Add `?intro` to the address to replay the opening story.
-- Fire statistics are from CAPMAS (2020 to 2025). Test figures are the team's own prototype trials and are labelled that way.
+- Fire statistics are from CAPMAS (2020 to 2025). Test figures are the project's own prototype trials and are labelled that way.

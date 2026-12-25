@@ -17,9 +17,9 @@ function Five() {
 
 export default function Results() {
   return <>
-    <Head title={t('الرد كان أسرع من خمس ثواني.', 'It answered in under five seconds.')} text={t('دي أقصى مدة من لحظة ما الوحدة تلقط الخطر لحد ما ترد، في تجارب الفريق على البروتوتايب.', 'That is the longest it took from sensing danger to responding, in the team’s own prototype tests.')}><Five /></Head>
+    <Head title={t('الرد كان أسرع من خمس ثواني.', 'It answered in under five seconds.')} text={t('دي أقصى مدة من لحظة ما الوحدة تلقط الخطر لحد ما ترد، في تجاربنا على البروتوتايب.', 'That is the longest it took from sensing danger to responding, in the team’s own prototype tests.')}><Five /></Head>
     <section class="wrap facts">
-      <div><b dir="ltr">20</b><h2>{t('تجربة', 'trials')}</h2><p>{t('عملناها بإيدينا على البروتوتايب.', 'Run by the team on the prototype.')}</p></div>
+      <div><b dir="ltr">20</b><h2>{t('تجربة', 'trials')}</h2><p>{t('اتعملت على البروتوتايب نفسه.', 'Run on the prototype itself.')}</p></div>
       <div><b dir="ltr">0</b><h2>{t('إنذار كاذب', 'false alarms')}</h2><p>{t('ولا مرة ضرب من غير سبب في التجارب دي.', 'It never sounded without cause during these trials.')}</p></div>
       <div><b dir="ltr">97%</b><h2>{t('نجاح القفل', 'actuator success')}</h2><p>{t('الموتور لف وقفل زي ما اتطلب منه.', 'The motor turned and closed as commanded.')}</p></div>
       <div><b dir="ltr">100%</b><h2>{t('وصول الرسايل', 'messages delivered')}</h2><p>{t('كل تنبيه اتبعت، وصل.', 'Every alert that was sent arrived.')}</p></div>

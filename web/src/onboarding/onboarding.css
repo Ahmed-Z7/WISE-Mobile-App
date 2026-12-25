@@ -30,8 +30,9 @@
 /* omraneya */
 .tower { position: absolute; inset-inline-end: clamp(0px, 9vw, 160px); bottom: 0; height: min(84vh, 760px); }
 .awake { animation: awake 9s ease-in both; filter: drop-shadow(0 0 14px #FFB24D); } @keyframes awake { 0%, 55% { fill: #FFC46B; } 60% { fill: #FF8A3A; } 64% { fill: #FFC46B; } 74% { fill: #FF7A2A; } 100% { fill: #05070F; filter: none; } }
-.at-omraneya .onb-copy { max-width: min(520px, calc(100vw - 40px)); } .onb-copy .quiet { color: #F2F6FC; }
-.onb-film { position: absolute; inset-inline-end: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 18% 50%; mask-image: linear-gradient(to right, transparent, #000 34%); } [dir=rtl] .onb-film { mask-image: linear-gradient(to left, transparent, #000 34%); }
+.at-omraneya .onb-copy { width: 36vw; max-width: 480px; inset-block: 90px 110px; display: flex; flex-direction: column; justify-content: center; } .at-omraneya .onb-copy h1 { font-size: clamp(28px, 3.1vw, 46px); } .onb-copy .quiet { color: #F2F6FC; }
+.onb-film { position: absolute; z-index: 3; inset-inline-end: clamp(16px, 4vw, 48px); inset-block: 84px 104px; width: min(54vw, calc((100vh - 188px) * 1.788)); display: grid; align-content: center; } .onb-film video { width: 100%; aspect-ratio: 1280/716; border-radius: 16px; display: block; background: #000; }
+.onb-film button { position: absolute; inset-inline: 0; margin-inline: auto; width: max-content; bottom: calc(50% - min(27vw, (100vh - 188px) * .894) * .559 + 20px); display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 11px; background: #F2F6FC; color: #071A3D; font-weight: 600; }
 
 /* why */
 .at-why .onb-copy { inset-block: 0; display: grid; align-content: center; max-width: min(900px, calc(100vw - 40px)); } .lines h1 { animation: none; opacity: 0; translate: 0 16px; transition: 900ms var(--ease); margin-bottom: .55em; } .lines h1.in { opacity: 1; translate: 0 0; } .lines h1.in:has(+ .in) { opacity: .42; }
@@ -62,7 +63,7 @@
 @media (max-width: 760px) {
   .onb-copy { inset-block-end: 118px; } .at-milk .onb-stage, [dir=ltr] .at-milk .onb-stage { inset: 60px 0 auto; width: 100%; height: 48%; }
   .tower { height: 48vh; inset: 70px 0 auto; margin: auto; } .at-omraneya::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, #03060E 46%, transparent 70%); }
-  .onb-film { width: 100%; height: 48%; mask-image: none !important; }
+  .onb-film { inset: 72px 0 auto; width: 100%; } .onb-film video { border-radius: 0; } .onb-film button { bottom: 14px; } .at-omraneya .onb-copy { width: auto; max-width: none; inset-inline: 20px; inset-block: calc(72px + 56vw + 18px) 100px; justify-content: flex-start; } .at-omraneya .onb-copy h1 { font-size: 26px; } .at-omraneya .onb-copy p { margin-top: 10px; } .at-omraneya .onb-copy small { margin-top: 10px; }
   .onb-foot { gap: 8px; } .onb-dots { order: -1; position: absolute; top: 0; inset-inline: 20px; justify-content: center; } .onb-next { flex: 1; padding: 0 16px; } .fires { grid-template-columns: repeat(30, 1fr); }
   .onb-top { padding-block: 12px; } .onb-top button { padding: 0 10px; }
   .onb-stage .house { inset: 0 0 26%; mask-image: linear-gradient(#000 80%, transparent); }

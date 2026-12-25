@@ -18,8 +18,18 @@ export const PAGES = [
   page('insights', Insights, 'قراءات وتحليل', 'Insights', 'البيت كان عامل إيه الأسبوع ده', 'How the home did this week'),
   page('emergency', Emergency, 'وقت الخطر', 'In an emergency', 'تعمل إيه، وتكلم مين', 'What to do and who to call'),
   page('results', Results, 'نتايج التجارب', 'Test results', '20 تجربة، وإيه اللي لسه ناقص', '20 trials, and what is still missing'),
-  page('achievements', Achievements, 'الجوايز', 'Awards', 'الأول على الجمهورية، والتالت في ENITE', 'First nationwide, third at ENITE'),
+  page('achievements', Achievements, 'الجوايز', 'Awards', 'Next Era وE-gnite، وإيه اللي كسبناه', 'What WISE won at Next Era and E-gnite'),
   page('business', Business, 'للكمباوندات والشركات', 'For developers', 'WISE في مشروع سكني كامل', 'WISE across a residential project'),
   page('app', App, 'تطبيق الموبايل', 'Phone app', 'نزّل WISE Home على أندرويد', 'Get WISE Home for Android'),
-  page('team', Team, 'الفريق', 'The team', 'مين ورا WISE', 'Who is behind WISE'),
+  page('team', Team, 'مي محمد', 'Mai Mohamed', 'صاحبة WISE، وليه عملته', 'Who made WISE, and why'),
+];
+
+/** The top bar and the menu show every page under one of these. Pages keep the reading order above. */
+const group = (id, ar, en, pages) => ({ id, name: () => t(ar, en), pages: pages.map(p => PAGES.find(x => x.id === p)) });
+export const GROUPS = [
+  group('idea', 'الفكرة', 'The idea', ['problem', 'how']),
+  group('device', 'البيت والبروتوتايب', 'House and prototype', ['house', 'prototype', 'technology']),
+  group('live', 'لوحة البيت', 'Live home', ['dashboard', 'activity', 'insights', 'emergency']),
+  group('proof', 'النتايج والجوايز', 'Results and awards', ['results', 'achievements']),
+  group('about', 'عن WISE', 'About WISE', ['business', 'app', 'team']),
 ];

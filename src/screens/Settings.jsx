@@ -87,7 +87,7 @@ export function Settings() {
         <div style={{ font: '600 15px var(--display)', marginTop: 14 }}>Wireless Intelligent Safe Ecosystem</div>
         <div class="muted" style={{ fontSize: 13.5, marginTop: 6 }}>Safer homes, without rebuilding. Five wireless units watch for gas, water, smoke, heat and electrical faults — and act on their own.</div>
         <div class="stats" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <div class="stat"><div class="k">Team</div><div class="v" style={{ fontFamily: 'var(--sans)', fontSize: 13.5 }}>Ahmed Ali · Mai Mohamed</div></div>
+          <div class="stat"><div class="k">Created by</div><div class="v" style={{ fontFamily: 'var(--sans)', fontSize: 13.5 }}>Mai Mohamed</div></div>
           <div class="stat"><div class="k">ISEF category</div><div class="v">EBED</div></div>
         </div>
         <div class="dim" style={{ fontSize: 12, marginTop: 14, display: 'flex', justifyContent: 'space-between' }}><span>WISE Home 4.0</span><span>Smart. Safe. Connected.</span></div>
