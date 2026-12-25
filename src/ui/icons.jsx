@@ -12,7 +12,7 @@ const USED = {
   Wrench: L.Wrench, Plug: L.Plug, Sofa: L.Sofa, Bed: L.Bed, Bath: L.Bath, CookingPot: L.CookingPot, PlugZap: L.PlugZap,
   Brain: L.Brain, Radar: L.Radar, Hand: L.Hand, CloudOff: L.CloudOff, Database: L.Database, Users: L.Users, Pencil: L.Pencil,
   ShieldAlert: L.ShieldAlert, PhoneCall: L.PhoneCall, Ambulance: L.Ambulance, Trash2: L.Trash2, Server: L.Server, Router: L.Router,
-  BellRing: L.BellRing, MapPin: L.MapPin, Timer: L.Timer, Rotate3d: L.Rotate3d, Signal: L.Signal, Moon: L.Moon, Waves: L.Waves, ChevronDown: L.ChevronDown, VolumeX: L.VolumeX, Eye: L.Eye,
+  BellRing: L.BellRing, MapPin: L.MapPin, Timer: L.Timer, Rotate3d: L.Rotate3d, Signal: L.Signal, Moon: L.Moon, Waves: L.Waves, ChevronDown: L.ChevronDown, VolumeX: L.VolumeX, Eye: L.Eye, Download: L.Download, Trophy: L.Trophy, Medal: L.Medal, Building2: L.Building2,
 };
 
 export function Icon({ name, size = 22, stroke = 1.8, color = 'currentColor', class: cls, style }) {

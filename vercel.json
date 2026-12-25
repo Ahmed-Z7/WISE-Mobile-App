@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist-web",
+  "rewrites": [{ "source": "/((?!assets/|img/|media/|download/).*)", "destination": "/index.html" }]
+}

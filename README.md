@@ -63,3 +63,18 @@ The ready-made APK is attached to the GitHub release.
 - No login: anyone holding the app's public key can read readings and request valve commands. Before a real deployment, add Supabase Auth and tie commands to the signed-in household.
 - "Confirmed" means the gateway relayed the command. The physical valve position is only known if the unit reports it.
 - History in Activity is stored on the phone; the cloud keeps the raw readings.
+
+## The website
+
+The same project as a public site, in `web/`: a twelve-scene opening story, then fifteen pages, in Arabic and English. It shares `src/data` with the phone app but only ever runs the **demo home**; the live database client is left out of its bundle (`web/src/no-live.js`), so a visitor can never reach a real valve.
+
+| Command | What it does |
+|---|---|
+| `npm run dev:web` | Run the site locally |
+| `npm run build:web` | Build it into `dist-web/` |
+
+- Pages and their order: `web/src/pages/index.js`. Copy sits beside the screen that uses it, as `t('عربي', 'English')`.
+- Films: `web/public/media`, named in `web/src/media.js`. The phone app download is `web/public/download`; update `web/src/media.js` and `pages/App.jsx` when the version changes.
+- `vercel.json` holds the build settings, so the repository can be connected to a Vercel project as it is.
+- Add `?intro` to the address to replay the opening story.
+- Fire statistics are from CAPMAS (2020 to 2025). Test figures are the team's own prototype trials and are labelled that way.
