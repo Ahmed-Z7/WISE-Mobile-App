@@ -66,7 +66,7 @@ The ready-made APK is attached to the GitHub release.
 
 ## The website
 
-The same project as a public site, in `web/`: a twelve-scene opening story, then fifteen pages, in Arabic and English. It shares `src/data` with the phone app but only ever runs the **demo home**; the live database client is left out of its bundle (`web/src/no-live.js`), so a visitor can never reach a real valve.
+The same project as a public site, in `web/`: a sixteen-scene opening story, then sixteen pages, in Arabic and English. It shares `src/data` with the phone app but only ever runs the **demo home**; the live database client is left out of its bundle (`web/src/no-live.js`), so a visitor can never reach a real valve.
 
 | Command | What it does |
 |---|---|

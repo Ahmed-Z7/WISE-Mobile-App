@@ -56,10 +56,15 @@
 @keyframes drop { from { opacity: 0; transform: translateY(-24px); } }
 
 /* units, brain, proof */
-.at-units::before, .at-brain::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, #06142F 12%, #06142Fd0 30%, transparent 62%); }
+.at-units::before, .at-brain::before, .at-talk::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, #06142F 12%, #06142Fd0 30%, transparent 62%); }
 .at-proof .onb-copy { inset: 90px clamp(20px, 6vw, 96px) 116px; max-width: none; display: grid; align-content: center; }
 .onb-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 20px); margin-top: clamp(18px, 4vh, 40px); } .onb-three figure { margin: 0; animation: rise 700ms var(--ease) both; } .onb-three figure:nth-child(2) { animation-delay: 200ms; } .onb-three figure:nth-child(3) { animation-delay: 400ms; } .onb-three img { width: 100%; aspect-ratio: 4/3; object-fit: cover; max-height: 44vh; border-radius: 12px; display: block; } .onb-three figcaption { margin-top: 10px; color: var(--soft); font-size: clamp(13px, 1.2vw, 17px); }
 
+/* talk, control, ask, value */
+.at-control .onb-copy { inset-block: 90px 110px; display: flex; flex-direction: column; justify-content: center; max-width: min(560px, 50vw); }
+.onb-phone { position: absolute; z-index: 2; inset-inline-end: clamp(40px, 14vw, 260px); top: 104px; height: calc(100vh - 220px); border-radius: 26px; box-shadow: 0 0 0 6px #132B57; animation: rise 800ms 150ms var(--ease) both; }
+:is(.at-ask, .at-value) .onb-copy { inset: 90px clamp(20px, 6vw, 96px) 116px; max-width: none; display: grid; align-content: center; } .at-ask .onb-copy :is(button, a) { pointer-events: auto; }
+.at-value .onb-copy h1 { max-width: 20ch; }
 @media (max-width: 760px) {
   .onb-copy { inset-block-end: 118px; } .at-milk .onb-stage, [dir=ltr] .at-milk .onb-stage { inset: 60px 0 auto; width: 100%; height: 48%; }
   .tower { height: 48vh; inset: 70px 0 auto; margin: auto; } .at-omraneya::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, #03060E 46%, transparent 70%); }
@@ -67,6 +72,8 @@
   .onb-foot { gap: 8px; } .onb-dots { order: -1; position: absolute; top: 0; inset-inline: 20px; justify-content: center; } .onb-next { flex: 1; padding: 0 16px; } .fires { grid-template-columns: repeat(30, 1fr); }
   .onb-top { padding-block: 12px; } .onb-top button { padding: 0 10px; }
   .onb-stage .house { inset: 0 0 26%; mask-image: linear-gradient(#000 80%, transparent); }
+  .at-control .onb-copy { max-width: none; inset-block: auto 118px; } .onb-phone { height: 44vh; top: 76px; inset-inline: 0; margin: auto; border-radius: 18px; }
+  .onb .saved { grid-template-columns: 1fr; gap: 0; margin-top: 18px; } .onb .saved li { padding: 12px 0; } .onb .saved b { font-size: 24px; }
 }
 @media (max-height: 560px) { .onb-copy { inset-block-end: 90px; } .onb-foot { padding-block: 12px; } .onb-copy h1 { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .onb *, .onb { animation: none !important; transition: none !important; } }

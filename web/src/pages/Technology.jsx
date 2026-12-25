@@ -47,6 +47,7 @@ export default function Technology() {
           <li>{t('تطبيق أندرويد بيقرا ويقفل من بعيد', 'An Android app that reads and closes remotely')}</li>
         </ul></div>
         <div><h3><Icon name="Wrench" size={20} />{t('مخطط، ولسه ماتعملش', 'Planned, not built yet')}</h3><ul>
+          <li>{t('وحدة تتحكم في إضاءة البيت من الموبايل', 'A unit to control the lights from the phone')}</li>
           <li>{t('طريق احتياطي بين الوحدات لو الجهاز الرئيسي وقف', 'A backup link between units if the gateway stops')}</li>
           <li>{t('وحدة إنذار مستقلة بشريحة موبايل وبطارية', 'A separate alarm unit with its own SIM and battery')}</li>
           <li>{t('ذكاء اصطناعي على الوحدة يفرّق بين الطبخ والحريق', 'On-device AI that tells cooking from fire')}</li>

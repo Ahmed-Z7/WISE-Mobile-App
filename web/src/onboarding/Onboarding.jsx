@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { t, useLang, setLang, num } from '../i18n';
 import { HouseView, calm } from '../ui/HouseView';
 import { Icon } from '../../../src/ui/icons';
-import { FILMS } from '../media';
+import { FILMS, img } from '../media';
+import { CostAsk, Saved } from '../ui/CostAsk';
 import * as sound from '../sound';
 import './onboarding.css';
 
 const BASE = import.meta.env.BASE_URL;
-const NIGHT = { gas: 0, fire: 0, water: 0, spark: 0, heat: 0, gasClosed: false, waterClosed: false, units: {}, links: 0, spin: true, az: -0.7 };
+const NIGHT = { gas: 0, fire: 0, water: 0, spark: 0, heat: 0, gasClosed: false, waterClosed: false, units: {}, links: 0, cut: [], spin: true, az: -0.7 };
 
 /** One scene per idea. `beats` advance on their own; the visitor moves between scenes. */
 const SCENES = [
@@ -43,6 +44,19 @@ const SCENES = [
     stage: b => ({ ...NIGHT, links: 1, view: ['kitchen', 'bathroom', 'living', 'bedroom', 'utility'][b], units: { [['gas', 'water', 'fire', 'temp', 'power'][b]]: 'warning' } }),
   },
   { id: 'brain', tone: 'night', beats: [0], stage: () => ({ ...NIGHT, view: 'hub', links: 1 }) },
+  {
+    id: 'talk', tone: 'night', beats: [0, 3000, 3400, 3600, 3600],
+    stage: b => ([
+      { ...NIGHT, links: 1, view: 'home' },
+      { ...NIGHT, links: 1, view: 'bathroom', water: 0.6, units: { water: 'danger' } },
+      { ...NIGHT, links: 1, view: 'home', water: 0.6, waterClosed: true, units: { water: 'danger', power: 'warning' } },
+      { ...NIGHT, links: 1, view: 'home', water: 0.6, waterClosed: true, units: { water: 'danger', power: 'warning' }, cut: ['bathroom'] },
+      { ...NIGHT, links: 1, view: 'home', water: 1, waterClosed: true, units: { water: 'danger', power: 'warning' }, cut: ['living', 'kitchen', 'bedroom', 'bathroom', 'utility'] },
+    ][b]),
+  },
+  { id: 'control', tone: 'black', beats: [0] },
+  { id: 'ask', tone: 'cloud', beats: [0] },
+  { id: 'value', tone: 'night', beats: [0] },
   { id: 'proof', tone: 'black', beats: [0] },
   { id: 'enter', tone: 'night', beats: [0], stage: () => ({ ...NIGHT, view: 'home', links: 1, az: -0.45 }) },
 ];
@@ -57,7 +71,11 @@ const NEXT = {
   meet: () => t('عيد الليلة، بس بوجود WISE', 'Replay that night, with WISE'),
   replay: () => t('الوحدات دي إيه؟', 'What are these units?'),
   units: () => t('ومين بيقرر؟', 'And who decides?'),
-  brain: () => t('ده شغال بجد؟', 'Does it really work?'),
+  brain: () => t('آمن بس؟', 'Only safe?'),
+  talk: () => t('وأنا أتحكم إزاي؟', 'How do I control it?'),
+  control: () => t('والسمارت ده بكام؟', 'What does smart cost?'),
+  ask: () => t('وWISE؟', 'And WISE?'),
+  value: () => t('ده شغال بجد؟', 'Does it really work?'),
   proof: () => t('كمّل', 'Continue'),
   enter: () => t('ادخل الموقع', 'Enter the site'),
 };
@@ -87,7 +105,7 @@ function Tower() {
   );
 }
 
-function Copy({ id, beat }) {
+function Copy({ id, beat, picked, onPick }) {
   switch (id) {
     case 'milk': return <>
       <h1>{t('تعرف إن كيلو لبن ممكن يكلّفك أكتر من 87 ألف جنيه؟', 'Did you know a kilo of milk can cost you more than EGP 87,000?')}</h1>
@@ -152,6 +170,27 @@ function Copy({ id, beat }) {
       <h1>{t('القرار بيتاخد جوه بيتك، مش على الإنترنت.', 'The decision is made inside your home, not on the internet.')}</h1>
       <p>{t('كل الوحدات بتكلم جهاز صغير في البيت. لو النت قطع، البيت برضه بيحمي نفسه، والموبايل بيعرف أول ما النت يرجع.', 'Every unit talks to one small box at home. If the internet drops, the home still protects itself, and your phone catches up when it returns.')}</p>
     </>;
+    case 'talk': return <>
+      <h1 key={beat}>{[
+        t('مش بس آمن. بيتك بقى سمارت.', 'Not only safe. Your home is smart now.'),
+        t('مية بتسرّب في الحمام.', 'Water is leaking in the bathroom.'),
+        t('وحدة المية بتقفل المحبس، وتكلم وحدة الكهربا.', 'The water unit closes the valve and calls the electricity unit.'),
+        t('والكهربا بتتفصل عن الحمام بس.', 'Power goes off in the bathroom only.'),
+        t('ولو التسريب كبير، بتتفصل عن الشقة كلها.', 'If the leak is big, it goes off in the whole flat.'),
+      ][beat]}</h1>
+      <small>{t('مشهد توضيحي', 'Illustrative scene')}</small>
+    </>;
+    case 'control': return <>
+      <h1>{t('والبيت كله في موبايلك.', 'And the whole home is on your phone.')}</h1>
+      <p>{t('اقفل الغاز والمية، وتابع النار والحرارة والكهربا، وانت في أي مكان.', 'Close the gas and water, and follow fire, heat and electricity, wherever you are.')}</p>
+      <p class="quiet">{t('وقريب: وحدة تتحكم في إضاءة البيت.', 'Coming soon: a unit for the lights.')}</p>
+    </>;
+    case 'ask': return <CostAsk picked={picked} onPick={onPick} heading="h1" />;
+    case 'value': return <>
+      <h1>{t('بيتك بقى آمن، وسمارت، من غير ما نكسر حيطة.', 'Your home is safe and smart, without a broken wall.')}</h1>
+      <p>{t('أجهزة صغيرة متنقلة، ووفّرنالك:', 'Small portable devices that save you:')}</p>
+      <Saved />
+    </>;
     case 'proof': return <>
       <h1>{t('ده البروتوتايب، وهو شغال.', 'This is the prototype, running.')}</h1>
       <div class="onb-three">
@@ -177,7 +216,7 @@ function Fires() {
 
 export default function Onboarding({ onDone }) {
   const lang = useLang();
-  const [at, setAt] = useState(0), [beat, setBeat] = useState(0), [quiet, setQuiet] = useState(false), [pour, setPour] = useState(false), [leaving, setLeaving] = useState(false), [ended, setEnded] = useState(false);
+  const [at, setAt] = useState(0), [beat, setBeat] = useState(0), [quiet, setQuiet] = useState(false), [pour, setPour] = useState(false), [leaving, setLeaving] = useState(false), [ended, setEnded] = useState(false), [picked, setPicked] = useState(null);
   const house = useRef(), film = useRef(), scene = SCENES[at], last = scene.beats.length - 1;
   const [stage, setStage] = useState(() => SCENES[0].stage(0));
 
@@ -189,7 +228,7 @@ export default function Onboarding({ onDone }) {
     sound.bed('gas', (scene.id === 'story' && beat >= 2 && beat < 5) || (scene.id === 'replay' && beat < 2));
     if (scene.id === 'story' && beat === 4) sound.spark();
     if (scene.id === 'story' && beat === 5) { sound.thud(); house.current?.boom(); }
-    if (scene.id === 'replay' && beat === 1) sound.alarm();
+    if ((scene.id === 'replay' || scene.id === 'talk') && beat === 1) sound.alarm();
     if (scene.id === 'replay' && beat === 4) sound.good();
   }, [at, beat]);
   useEffect(() => () => sound.hush(), []);
@@ -200,6 +239,7 @@ export default function Onboarding({ onDone }) {
     sound.unlock(); sound.tap();
     if (pour || leaving) return;
     if (beat < last) return setBeat(b => b + 1);
+    if (scene.id === 'ask' && picked === null) return setPicked(-1);
     if (at === SCENES.length - 1) return leave();
     if (at === 0 && !calm()) { setStage(s => ({ ...s, milk: 1 })); setPour(true); setTimeout(() => jump(1), 1500); setTimeout(() => setPour(false), 2700); return; }
     jump(at + 1);
@@ -226,6 +266,9 @@ export default function Onboarding({ onDone }) {
         : <Tower />)}
       {pour && <div class="pour" aria-hidden="true"><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V70c70-60 130-50 190 0s120 60 190 6 130-70 210-10 120 60 200 0 130-54 200 6 130 40 210-12v100z" /></svg></div>}
 
+      {scene.id === 'control' && <img class="onb-phone" src={img('app-home')} alt="" />}
+      {scene.id === 'talk' && beat >= 3 && <div class="push" key={beat}><Icon name="BellRing" size={22} /><div><b>{t('تسريب مية في الحمام', 'Water leak in the bathroom')}</b><span>{beat === 3 ? t('المحبس اتقفل، والكهربا اتفصلت عن الحمام', 'Valve closed, bathroom power off') : t('المحبس اتقفل، والكهربا اتفصلت عن الشقة', 'Valve closed, power off in the flat')}</span></div></div>}
+
       <header class="onb-top">
         <img src={`${BASE}logo.png`} alt="WISE" />
         <div>
@@ -234,12 +277,12 @@ export default function Onboarding({ onDone }) {
           <button type="button" onClick={leave}>{t('تخطي', 'Skip')}</button>
         </div>
       </header>
-      <main class="onb-copy" key={scene.id} aria-live="polite"><Copy id={scene.id} beat={beat} /></main>
+      <main class="onb-copy" key={scene.id} aria-live="polite"><Copy id={scene.id} beat={beat} picked={picked} onPick={i => { sound.unlock(); sound.tap(); setPicked(i); }} /></main>
       {scene.id === 'replay' && beat >= 3 && <div class={`push ${beat >= 4 ? 'done' : ''}`}><Icon name={beat >= 4 ? 'ShieldCheck' : 'BellRing'} size={22} /><div><b>{beat >= 4 ? t('البيت أمان', 'All safe at home') : t('تسريب غاز في المطبخ', 'Gas leak in the kitchen')}</b><span>{beat >= 4 ? t('الغاز رجع لمعدله الطبيعي', 'Gas is back to normal') : t('المحبس اتقفل', 'The valve is closed')}</span></div></div>}
       <footer class="onb-foot">
         <button type="button" class="onb-back" onClick={back} disabled={!at}>{t('رجوع', 'Back')}</button>
         <div class="onb-dots" role="progressbar" aria-valuemin="1" aria-valuemax={SCENES.length} aria-valuenow={at + 1}>{SCENES.map((s, i) => <i key={s.id} class={i < at ? 'was' : i === at ? 'is' : ''} />)}</div>
-        <button type="button" class="onb-next" onClick={next}>{NEXT[scene.id]()}</button>
+        <button type="button" class="onb-next" onClick={next}>{scene.id === 'ask' && picked === null ? t('قولي الرقم', 'Tell me') : NEXT[scene.id]()}</button>
       </footer>
     </div>
   );

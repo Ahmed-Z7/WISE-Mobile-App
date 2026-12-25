@@ -3,6 +3,7 @@ import { t } from '../i18n';
 import { Link } from '../router';
 import { HouseView } from '../ui/HouseView';
 import { Film } from '../ui/Film';
+import { Saved } from '../ui/CostAsk';
 import { FILMS, APK } from '../media';
 import { Icon } from '../../../src/ui/icons';
 import { HAZARDS } from '../../../src/data/hazards';
@@ -35,6 +36,13 @@ export default function Home({ onReplay }) {
     <section class="wrap">
       <h2>{t('خمس وحدات، كل واحدة عينها على حاجة.', 'Five units, each watching one thing.')}</h2>
       <ul class="kinds">{KINDS.map(k => <li key={k}><Icon name={HAZARDS[k].icon} size={26} /><h3>{kindName(k)}</h3><p>{ABOUT[k].does()}</p></li>)}</ul>
+    </section>
+
+    <section class="wrap smart-home">
+      <h2>{t('آمن، وسمارت كمان. ومن غير ما نكسر حيطة.', 'Safe, and smart too. Without breaking a wall.')}</h2>
+      <p class="saved-lead">{t('لو المية سرّبت في الحمام، وحدة المية بتقفل المحبس وتكلم وحدة الكهربا تفصل المكان. وانت بتتابع من موبايلك.', 'If water leaks in the bathroom, the water unit closes the valve and tells the electricity unit to cut power there. You follow it on your phone.')}</p>
+      <Saved />
+      <div class="row"><Link to="smart" class="btn">{t('شوف الوحدات بتتفاهم إزاي', 'See how the units work together')}</Link></div>
     </section>
 
     <section class="night band">

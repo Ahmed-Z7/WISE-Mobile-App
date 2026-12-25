@@ -7,6 +7,7 @@ export const STEPS = [
   step('home', '.page-home .split', 'الحكاية في سطرين', 'The story in two lines', 'منين جه WISE، ومعاها فيديو دقيقة مي بتشرح فيه المشروع.', 'Where WISE came from, with a one-minute film of Mai explaining it.'),
   step('problem', '.page-problem .share', 'الأرقام في مصر', 'The numbers in Egypt', 'كام حريقة بدأت في بيوت، وتحتها الحرايق سنة بسنة. كلها أرقام رسمية.', 'How many fires began in homes, with the yearly count below. All official figures.'),
   step('how', '.walk-stage', 'من التسريب لحد القفل', 'From leak to closed valve', 'انزل بالراحة في الصفحة دي، والبيت بيتغير مع كل خطوة.', 'Scroll slowly on this page and the house changes with each step.'),
+  step('smart', '.leak', 'آمن، وسمارت كمان', 'Safe, and smart too', 'غيّر حجم التسريب، وشوف الوحدات بتكلم بعضها والكهربا بتتفصل عن أنهي أوض.', 'Change the size of the leak and see the units talk, and which rooms lose power.'),
   step('house', '.explore-pick', 'جرّب بنفسك', 'Try it yourself', 'اختار الغاز مثلًا، وبعدين دوس «سيّب غاز» وشوف المحبس بيقفل لوحده.', 'Pick gas, press “Leak some gas”, and watch the valve close by itself.'),
   step('prototype', '.bench', 'الجهاز الحقيقي', 'The real device', 'دوس على أي نقطة في الصورة تعرف القطعة دي بتعمل إيه.', 'Tap any point on the photo to learn what that part does.'),
   step('prototype', '.page-prototype .film', 'البروتوتايب وهو شغال', 'The prototype at work', 'الشرح كامل في دقيقتين، بصوت مي.', 'The full explanation in two minutes, in Mai’s voice.'),

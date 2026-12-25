@@ -51,6 +51,7 @@ export function useHome() {
       links: 1, milk: 0, flame: 0, dark: 0, units: Object.fromEntries(units.map(u => [u.kind, u.status])),
       gas: by.gas.status === 'safe' ? 0 : Math.min(1, (by.gas.value || 0) / 720), water: hot('water') ? 1 : 0, fire: hot('fire') ? 1 : 0, heat: by.temp.status === 'safe' ? 0 : hot('temp') ? 1 : 0.5, spark: hot('power') ? 1 : 0,
       gasClosed: by.gas.valve === 'closed', waterClosed: by.water.valve === 'closed',
+      cut: hot('water') ? ['bathroom'] : [], // water near sockets: the electricity unit drops that room
     },
   };
 }

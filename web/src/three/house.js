@@ -222,6 +222,7 @@ const START = {
   milk: 0, flame: 0,       // milk: 0 calm, 1 boiled over
   links: 0,                // light travelling from the units to the gateway
   dark: 0,                 // power cut / aftermath
+  cut: [],                 // rooms whose electricity is off
 };
 
 export class House {
@@ -249,6 +250,12 @@ export class House {
     this.sparks = cloud(this.root, this.dot, 36, 0.09, '#BFE6FF', THREE.AdditiveBlending);
     this.pool = new THREE.Mesh(new THREE.CircleGeometry(0.85, 48), new THREE.MeshStandardMaterial({ color: '#3E9BF0', transparent: true, opacity: 0.8, roughness: 0.08, metalness: 0.1 }));
     this.pool.rotation.x = -Math.PI / 2; this.pool.position.set(3.02 - CX, 0.05, 3.3 - CZ); this.root.add(this.pool);
+
+    // a room without power sits in its own shadow
+    this.shades = ROOMS.map(r => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(r.w - 0.02, 1.22, r.d - 0.02), new THREE.MeshBasicMaterial({ color: '#030A1C', transparent: true, opacity: 0, depthWrite: false }));
+      m.position.set(r.x + r.w / 2 - CX, 0.66, r.z + r.d / 2 - CZ); m.renderOrder = 5; m.visible = false; m.raycast = () => {}; this.root.add(m); return { id: r.id, m };
+    });
 
     // paths from every unit to the gateway, then up to the cloud
     this.paths = Object.entries(UNIT_SPOTS).map(([id, s]) => {
@@ -355,6 +362,7 @@ export class House {
     P.hub.material.emissiveIntensity = 0.25 + N.links * (0.5 + 0.3 * Math.sin(t * 4));
 
     // night, power cut, flash
+    this.shades.forEach(({ id, m }) => { m.material.opacity += ((S.cut.includes(id) ? 0.72 : 0) - m.material.opacity) * k; m.visible = m.material.opacity > 0.01; });
     const lit = 1 - N.dark; this.lamps[0].intensity = 2.2 * lit; this.lamps[1].intensity = 2.6 * lit; this.sky.intensity = 0.28 + 0.97 * lit; this.moon.intensity = 0.5 + 1.4 * lit; P.lamp.material.emissiveIntensity = 1.1 * lit;
     this.flash.intensity *= Math.exp(-dt * 2.6);
 
